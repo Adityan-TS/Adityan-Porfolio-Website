@@ -1,0 +1,33 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "page",
+  "shape": "Workbench",
+  "theme": "terminal",
+  "axes": "dark/mono/chromatic-green",
+  "hero": "Ledge",
+  "nav": "banner over a retracting bar",
+  "footer": "mast",
+  "imagery": "screenshots 4, crops 2, glyph picture 1",
+  "photos": [],
+  "entry": "hero",
+  "fingerprint": "workbench-ledge-banner-mast-diff-index",
+  "sections": [
+   "hero",
+   "figures",
+   "diff",
+   "index",
+   "session",
+   "reference rows",
+   "log switcher",
+   "contact rows"
+  ],
+  "signature": "NeuroMedic MRI printed in glyphs, stirred by the cursor",
+  "waived": [
+   "44a"
+  ],
+  "prompt": "developer portfolio for a CS student, terminal feel, builders go to GitHub",
+  "date": "2026-12-03"
+ }
+]

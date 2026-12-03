@@ -1,33 +1,40 @@
 import Head from "next/head";
-import { Footer } from "@/components/Footer";
-import { Navbar } from "@/components/Navbar";
-import { Hero } from "@/sections/Hero";
-import { About } from "@/sections/About";
-import { Projects } from "@/sections/Projects";
-import { Skills } from "@/sections/Skills";
-import { Other } from "@/sections/Other";
-import { siteConfig } from "@/data/config";
+import { Terminal } from "@/components/terminal/Terminal";
+import { siteConfig, socials } from "@/data/config";
+import { projects } from "@/data/projects";
 
 export default function HomePage() {
   return (
     <>
       <Head>
-        <title>{siteConfig.name}</title>
-        <meta
-          name="description"
-          content={siteConfig.description}
-        />
+        <title>{`${siteConfig.name}, CS at UW-Madison`}</title>
+        <meta name="description" content={siteConfig.description} />
       </Head>
 
-      <main className="pb-20">
-        <Navbar />
-        <Hero />
-        <About />
-        <Projects />
-        <Skills />
-        <Other />
-      </main>
-      <Footer />
+      <a className="skip" href="#cmd">
+        Skip to the prompt
+      </a>
+      <Terminal />
+
+      <noscript>
+        <div className="screen-in">
+          <p>This site is a terminal and needs JavaScript. Here are the essentials.</p>
+          <ul>
+            {projects.map((p) => (
+              <li key={p.id}>
+                <a className="link" href={p.github}>{p.title}</a>: {p.description}
+              </li>
+            ))}
+          </ul>
+          <ul>
+            {socials.map((s) => (
+              <li key={s.name}>
+                <a className="link" href={s.url}>{s.name}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </noscript>
     </>
   );
 }

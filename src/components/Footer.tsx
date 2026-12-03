@@ -1,40 +1,49 @@
-import { Heart } from "lucide-react";
 import { siteConfig, socials } from "@/data/config";
+
+const sections = [
+  { href: "#home", label: "top" },
+  { href: "#projects", label: "projects" },
+  { href: "#about", label: "about" },
+  { href: "#skills", label: "skills" },
+  { href: "#highlights", label: "highlights" },
+];
 
 export function Footer() {
   const year = new Date().getFullYear();
   const activeSocials = socials.filter((social) => social.url !== "#");
 
   return (
-    <footer className="border-t border-(--line-soft) bg-(--panel-soft) px-4 py-10 backdrop-blur-sm sm:px-0 sm:py-12">
-      <div className="section">
-        <div className="flex flex-col items-center gap-6 sm:flex-row sm:justify-between">
-          <div className="flex items-center gap-3 text-base text-(--muted)">
-            <span className="text-lg font-bold text-(--foreground)">
-              <span className="gradient-text">ATS</span>
-            </span>
-            <span>•</span>
-            <span>
-              © {year} {siteConfig.name}
-            </span>
-          </div>
-
-
-
-          <div className="flex items-center gap-5">
-            {activeSocials.map((social) => (
-              <a
-                key={social.name}
-                href={social.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-(--muted) transition-colors duration-200 hover:scale-110 hover:text-(--accent)"
-                aria-label={social.name}
-              >
-                <social.icon size={22} />
-              </a>
+    <footer className="footer">
+      <div className="container">
+        <p className="footer-mast" aria-hidden="true">
+          adityan
+        </p>
+        <div className="footer-row">
+          <span>
+            © {year} {siteConfig.name}
+          </span>
+          <ul className="footer-links" aria-label="Sections">
+            {sections.map((s) => (
+              <li key={s.href}>
+                <a href={s.href}>{s.label}</a>
+              </li>
             ))}
-          </div>
+          </ul>
+          <ul className="footer-links" aria-label="Elsewhere">
+            {activeSocials.map((social) => (
+              <li key={social.name}>
+                <a
+                  href={social.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.name}
+                >
+                  <social.icon size={16} aria-hidden="true" />
+                  {social.name}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </footer>

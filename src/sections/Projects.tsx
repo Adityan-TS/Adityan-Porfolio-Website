@@ -1,61 +1,83 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { useState } from "react";
+import Image from "next/image";
 import { projects } from "@/data/projects";
 import { ProjectCard } from "@/components/projects/ProjectCard";
+import inputShot from "@/hybridnet-input.png";
+import enhancedShot from "@/hybridnet-enhanced.png";
 
 export function Projects() {
+  const featured = projects.filter((p) => p.featured);
+  const [active, setActive] = useState(0);
+  const current = featured[active];
+  const shot = current?.screenshots?.[0];
+
   return (
-    <section
-      id="projects"
-      className="relative overflow-hidden pt-0 pb-32"
-      style={{ scrollMarginTop: "120px" }}
-    >
-      <div className="absolute inset-0 -z-10 overflow-hidden">
-        <motion.div
-          className="absolute top-1/4 -left-1/4 h-96 w-96 rounded-full blur-3xl"
-          style={{ background: "var(--hero-orb-a)" }}
-          animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute right-0 bottom-1/4 h-96 w-96 rounded-full blur-3xl"
-          style={{ background: "var(--hero-orb-b)" }}
-          animate={{ scale: [1.2, 1, 1.2], opacity: [0.5, 0.3, 0.5] }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut", delay: 4 }}
-        />
-      </div>
-
-      <div className="section">
-        <div className="mb-20 text-center">
-          <span className="text-base font-bold uppercase tracking-widest text-(--accent)">
-            Selected work
-          </span>
-          <h2 className="mt-4 px-2 text-3xl font-bold tracking-tight text-pretty sm:text-5xl md:text-6xl">
-            Featured{" "}
-            <span className="text-gradient-shimmer">Projects</span>
-          </h2>
-          <p className="mx-auto mt-8 max-w-3xl px-2 text-base font-light leading-relaxed text-(--muted) sm:text-xl">
-            built and deployed applications
-          </p>
+    <section id="projects" className="section section--l">
+      <div className="container">
+        <div className="head">
+          <h2>Four repos, opened up.</h2>
+          <p className="lead">Built and deployed applications, research models and tools. Each row opens its repository.</p>
         </div>
 
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-16 px-4 sm:px-6 lg:grid-cols-2 lg:gap-20 lg:px-8">
-          {projects
-            .filter((p) => p.featured)
-            .map((project, index) => (
-              <ProjectCard key={project.id} project={project} index={index} />
+        <figure className="diff">
+          <div className="diff-head">
+            <span>--- a/robot_input.png</span>
+            <span>+++ b/enhanced.png</span>
+          </div>
+          <div className="diff-shots">
+            <figure>
+              <Image src={inputShot} alt="A dark, low-light street photo of a parked car, as the robot camera sees it" fill sizes="(min-width: 60rem) 45vw, 50vw" style={{ objectFit: "cover" }} />
+            </figure>
+            <figure>
+              <Image src={enhancedShot} alt="The same photo after HybridEnhancementNet, the car and street clearly visible" fill sizes="(min-width: 60rem) 45vw, 50vw" style={{ objectFit: "cover" }} />
+            </figure>
+          </div>
+          <ol className="diff-lines" aria-label="What HybridEnhancementNet changes">
+            <li className="del"><span className="mark" aria-hidden="true">-</span><span>robotic vision lost in low light</span></li>
+            <li className="add"><span className="mark" aria-hidden="true">+</span><span>Zero-DCE and CIDNet, combined in one network</span></li>
+            <li className="add"><span className="mark" aria-hidden="true">+</span><span>PSNR 27.46 dB and SSIM 0.956 on the LOL dataset</span></li>
+          </ol>
+          <figcaption className="diff-foot">
+            <span>HybridEnhancementNet, Cambridge Centre for International Research</span>
+            <a className="link" href="https://github.com/Adityan-TS/HybridEnhancementNet" target="_blank" rel="noopener noreferrer">
+              Read the code
+            </a>
+          </figcaption>
+        </figure>
+
+        <div className="index">
+          <ol className="index-list" aria-label="Projects">
+            {featured.map((project, index) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                active={index === active}
+                onActivate={setActive}
+              />
             ))}
+          </ol>
+          <figure className="preview" aria-live="polite">
+            <div className="preview-frame" data-kind="product">
+              <div className="preview-inner">
+              {shot ? (
+                <Image
+                  key={current.id}
+                  src={shot}
+                  alt={`${current.title} screenshot`}
+                  fill
+                  sizes="(min-width: 60rem) 36vw, 90vw"
+                  priority={active === 0}
+                  style={{ objectFit: "contain" }}
+                />
+              ) : null}
+              </div>
+            </div>
+            <figcaption>{current?.title}, {current?.typeLabel ?? "Mobile App"}</figcaption>
+          </figure>
         </div>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.5 }}
-          className="mt-16 text-center"
-        >
-        </motion.div>
       </div>
     </section>
   );

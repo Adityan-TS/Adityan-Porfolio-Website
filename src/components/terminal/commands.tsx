@@ -2,8 +2,17 @@ import { createContext, useContext, type ReactNode } from "react";
 import Image from "next/image";
 import { projects } from "@/data/projects";
 import { aboutBlocks, figures, profile, projectSlugs, skillGroups, timeline, type Kind } from "@/data/content";
-import inputShot from "@/hybridnet-input.png";
-import enhancedShot from "@/hybridnet-enhanced.png";
+import proactCover from "@/covers/proact.jpg";
+import hybridnetCover from "@/covers/hybridnet.jpg";
+import focusforgeCover from "@/covers/focusforge.jpg";
+import neuromedicCover from "@/covers/neuromedic.jpg";
+
+const COVERS: Record<string, { src: typeof proactCover; alt: string }> = {
+  proact: { src: proactCover, alt: "The ProAct+ home screen on a phone: daily tasks, 6 of 8 completed, and a timeline of today" },
+  hybridnet: { src: hybridnetCover, alt: "A dark robot-camera photo of a parked car, split against the same photo after HybridEnhancementNet, clearly lit" },
+  focusforge: { src: focusforgeCover, alt: "The FocusForge popup with the distraction blocker on, blocking chatgpt.com and instagram.com" },
+  neuromedic: { src: neuromedicCover, alt: "Six brain scans, four tumors and two healthy, each labelled with the prediction NeuroMedic got right" },
+};
 
 export type Theme = "light" | "dark";
 
@@ -110,7 +119,7 @@ function OpenProject({ slug }: { slug: string }) {
       </p>
     );
   }
-  const shot = p.screenshots?.[0];
+  const cover = COVERS[slug];
   const isHybrid = slug === "hybridnet";
   return (
     <article className="project">
@@ -122,32 +131,17 @@ function OpenProject({ slug }: { slug: string }) {
           <li key={t}>{t}</li>
         ))}
       </ul>
+      {cover ? (
+        <figure className="cover">
+          <Image src={cover.src} alt={cover.alt} sizes="(min-width: 70rem) 820px, 92vw" placeholder="blur" />
+        </figure>
+      ) : null}
       {isHybrid ? (
-        <figure className="diff">
-          <div className="diff-head">
-            <span>--- a/robot_input.png</span>
-            <span>+++ b/enhanced.png</span>
-          </div>
-          <div className="diff-shots">
-            <div className="shot">
-              <Image src={inputShot} alt="A dark, low-light street photo of a parked car, as the robot camera sees it" fill sizes="(min-width: 60rem) 34vw, 50vw" style={{ objectFit: "cover" }} />
-            </div>
-            <div className="shot">
-              <Image src={enhancedShot} alt="The same photo after HybridEnhancementNet, the car and street clearly visible" fill sizes="(min-width: 60rem) 34vw, 50vw" style={{ objectFit: "cover" }} />
-            </div>
-          </div>
-          <ol className="diff-lines" aria-label="What HybridEnhancementNet changes">
-            <li className="del"><span className="mark" aria-hidden="true">-</span><span>robotic vision lost in low light</span></li>
-            <li className="add"><span className="mark" aria-hidden="true">+</span><span>Zero-DCE and CIDNet, combined in one network</span></li>
-            <li className="add"><span className="mark" aria-hidden="true">+</span><span>PSNR 27.46 dB and SSIM 0.956 on the LOL dataset</span></li>
-          </ol>
-        </figure>
-      ) : shot ? (
-        <figure className="shot-frame">
-          <div className={`shot ${p.deviceType === "mobile" ? "shot--tall" : ""}`}>
-            <Image src={shot} alt={`${p.title} screenshot`} fill sizes="(min-width: 60rem) 40vw, 90vw" style={{ objectFit: "contain" }} />
-          </div>
-        </figure>
+        <ol className="diff-lines" aria-label="What HybridEnhancementNet changes">
+          <li className="del"><span className="mark" aria-hidden="true">-</span><span>robotic vision lost in low light</span></li>
+          <li className="add"><span className="mark" aria-hidden="true">+</span><span>Zero-DCE and CIDNet, combined in one network</span></li>
+          <li className="add"><span className="mark" aria-hidden="true">+</span><span>PSNR 27.46 dB and SSIM 0.956 on the LOL dataset</span></li>
+        </ol>
       ) : null}
       {p.github ? (
         <p>

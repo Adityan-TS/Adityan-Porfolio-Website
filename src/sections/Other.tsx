@@ -59,7 +59,7 @@ const items: TimelineItem[] = [
     kind: "education",
     date: "Jun 2025 to Aug 2025",
     title: "Harvard Summer School",
-    subtitle: "Kali Linux + Python (Abu Dhabi)",
+    subtitle: "Kali Linux + Python",
     desc: "Completed coursework with high distinction (Ethical Hacking: 97.2%, Python: 98.7%).",
   },
   {
